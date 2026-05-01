@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Papa 🎂</title>
+  <meta name="description" content="A heartfelt digital birthday card for the most amazing father." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&family=Dancing+Script:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ========== CANVAS for particles ========== -->
+  <canvas id="particleCanvas"></canvas>
+
+  <!-- ========== PAGE NAVIGATION ========== -->
+  <nav class="page-nav" id="pageNav">
+    <button class="nav-dot active" id="dot-0" onclick="goToPage(0)" aria-label="Page 1"></button>
+    <button class="nav-dot" id="dot-1" onclick="goToPage(1)" aria-label="Page 2"></button>
+    <button class="nav-dot" id="dot-2" onclick="goToPage(2)" aria-label="Page 3"></button>
+    <button class="nav-dot" id="dot-3" onclick="goToPage(3)" aria-label="Page 4"></button>
+  </nav>
+
+  <!-- ========== NAVIGATION ARROWS ========== -->
+  <button class="nav-arrow nav-prev" id="prevBtn" onclick="prevPage()" aria-label="Previous page">&#8592;</button>
+  <button class="nav-arrow nav-next" id="nextBtn" onclick="nextPage()" aria-label="Next page">&#8594;</button>
+
+  <!-- ========== CARD WRAPPER ========== -->
+  <div class="card-wrapper" id="cardWrapper">
+
+    <!-- ===== PAGE 1: COVER ===== -->
+    <section class="page page-1 active" id="page-0">
+      <div class="page-bg"></div>
+
+      <!-- Floating balloons -->
+      <div class="balloons-container" aria-hidden="true">
+        <div class="balloon b1">🎈</div>
+        <div class="balloon b2">🎈</div>
+        <div class="balloon b3">🎈</div>
+        <div class="balloon b4">🎈</div>
+        <div class="balloon b5">🎈</div>
+      </div>
+
+      <!-- Confetti pieces -->
+      <div class="confetti-container" id="confetti1" aria-hidden="true"></div>
+
+      <div class="page-content cover-content">
+        <div class="glow-ring" aria-hidden="true"></div>
+
+        <!-- Subtitle badge -->
+        <p class="cover-subtitle animate-fadein delay-1">✨ A Special Day ✨</p>
+
+        <!-- Main Title -->
+        <h1 class="cover-title animate-fadein delay-2">
+          Happy Birthday
+          <span class="title-papa">Papa</span>
+        </h1>
+
+        <!-- Cake illustration (SVG-based inline) -->
+        <div class="cake-wrap animate-fadein delay-3" aria-label="Birthday cake illustration">
+          <div class="cake-container">
+            <!-- Candles -->
+            <div class="candles">
+              <div class="candle"><div class="flame"></div></div>
+              <div class="candle"><div class="flame"></div></div>
+              <div class="candle"><div class="flame"></div></div>
+              <div class="candle"><div class="flame"></div></div>
+              <div class="candle"><div class="flame"></div></div>
+            </div>
+            <!-- Cake tiers -->
+            <div class="cake-tier tier-top"></div>
+            <div class="cake-tier tier-middle"></div>
+            <div class="cake-tier tier-bottom"></div>
+            <!-- Plate -->
+            <div class="cake-plate"></div>
+          </div>
+        </div>
+
+        <p class="cover-tagline animate-fadein delay-4">Wishing you a day as wonderful as you are 💙</p>
+
+        <button class="open-card-btn animate-fadein delay-5" onclick="nextPage()" aria-label="Open our message">
+          Open Our Message <span>→</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ===== PAGE 2: MESSAGE ===== -->
+    <section class="page page-2" id="page-1">
+      <div class="page-bg"></div>
+      <div class="glow-orb orb-tl" aria-hidden="true"></div>
+      <div class="glow-orb orb-br" aria-hidden="true"></div>
+
+      <div class="confetti-container" id="confetti2" aria-hidden="true"></div>
+
+      <div class="page-content message-content">
+        <div class="msg-header animate-fadein delay-1">
+          <span class="msg-icon">💌</span>
+          <h2 class="msg-heading">From Our Hearts</h2>
+          <div class="underline-decor"></div>
+        </div>
+
+        <div class="msg-body animate-fadein delay-2">
+          <p class="msg-text">
+            You are our <span class="highlight">strength</span>, our <span class="highlight">guide</span>,
+            and our biggest <span class="highlight">inspiration</span>.
+          </p>
+          <div class="divider-ornament" aria-hidden="true">— ✦ —</div>
+          <p class="msg-text">
+            Thank you for your <span class="highlight">endless love</span>, <span class="highlight">care</span>,
+            and <span class="highlight">support</span>.
+          </p>
+          <div class="divider-ornament" aria-hidden="true">— ✦ —</div>
+          <p class="msg-text">
+            We are so <span class="highlight">lucky</span> to have you in our lives.
+          </p>
+        </div>
+
+        <div class="msg-quote animate-fadein delay-3">
+          <blockquote>
+            "A father is neither an anchor to hold us back,<br />
+            nor a sail to take us there,<br />
+            but a guiding light whose love shows us the way."
+          </blockquote>
+        </div>
+
+        <!-- Stars row -->
+        <div class="star-row animate-fadein delay-4" aria-hidden="true">
+          <span class="star-icon">⭐</span>
+          <span class="star-icon">⭐</span>
+          <span class="star-icon">⭐</span>
+          <span class="star-icon">⭐</span>
+          <span class="star-icon">⭐</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PAGE 3: EMOTIONAL ===== -->
+    <section class="page page-3" id="page-2">
+      <div class="page-bg"></div>
+      <div class="glow-orb orb-center" aria-hidden="true"></div>
+
+      <!-- Floating hearts -->
+      <div class="hearts-container" aria-hidden="true">
+        <div class="heart h1">💙</div>
+        <div class="heart h2">💙</div>
+        <div class="heart h3">💙</div>
+        <div class="heart h4">💙</div>
+        <div class="heart h5">💙</div>
+        <div class="heart h6">💙</div>
+      </div>
+
+      <!-- Star sparkles -->
+      <div class="sparkles-container" aria-hidden="true">
+        <div class="sparkle s1">✦</div>
+        <div class="sparkle s2">✦</div>
+        <div class="sparkle s3">✦</div>
+        <div class="sparkle s4">★</div>
+        <div class="sparkle s5">✦</div>
+        <div class="sparkle s6">★</div>
+      </div>
+
+      <div class="page-content emotional-content">
+        <div class="emo-badge animate-fadein delay-1">💙 From Saanvi & Riddhish 💙</div>
+
+        <div class="emo-quote-wrap animate-fadein delay-2">
+          <div class="quote-marks" aria-hidden="true">"</div>
+          <p class="emo-quote">
+            You are not just our father,<br />
+            you are our <span class="glow-text">hero</span><br />
+            and our <span class="glow-text">best friend.</span>
+          </p>
+          <div class="quote-marks closing" aria-hidden="true">"</div>
+        </div>
+
+        <div class="emo-sub animate-fadein delay-3">
+          <p>Every lesson you taught, every hug you gave,<br />every sacrifice you made — we see it all.</p>
+          <p>You are the reason we dare to dream.</p>
+        </div>
+
+        <!-- Light rays effect -->
+        <div class="light-rays" aria-hidden="true">
+          <div class="ray ray1"></div>
+          <div class="ray ray2"></div>
+          <div class="ray ray3"></div>
+          <div class="ray ray4"></div>
+          <div class="ray ray5"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PAGE 4: CLOSING ===== -->
+    <section class="page page-4" id="page-3">
+      <div class="page-bg"></div>
+
+      <!-- Sparkle particles -->
+      <div class="sparkles-container" aria-hidden="true">
+        <div class="sparkle s1">✦</div>
+        <div class="sparkle s2">✧</div>
+        <div class="sparkle s3">✦</div>
+        <div class="sparkle s4">✧</div>
+        <div class="sparkle s5">✦</div>
+        <div class="sparkle s6">✧</div>
+        <div class="sparkle s7">✦</div>
+        <div class="sparkle s8">✧</div>
+      </div>
+
+      <div class="page-content closing-content">
+        <div class="closing-icon-wrap animate-fadein delay-1" aria-hidden="true">
+          <div class="closing-ring"></div>
+          <span class="closing-icon">💙</span>
+        </div>
+
+        <p class="closing-label animate-fadein delay-2">With all the love in the world,</p>
+
+        <h2 class="closing-names animate-fadein delay-3">
+          Saanvi <span class="ampersand">&amp;</span> Riddhish
+        </h2>
+
+        <div class="closing-wishes animate-fadein delay-4">
+          <p>May this birthday bring you joy, peace,</p>
+          <p>and all the happiness you deserve. 🎂</p>
+        </div>
+
+        <div class="closing-hearts animate-fadein delay-5" aria-hidden="true">
+          <span>💙</span><span>💙</span><span>💙</span>
+        </div>
+
+        <div class="age-badge animate-fadein delay-5">
+          <span class="age-text">Forever Our Papa</span>
+          <span class="age-sub">🎉 Happy Birthday! 🎉</span>
+        </div>
+
+        <!-- Restart button -->
+        <button class="restart-btn animate-fadein delay-5" onclick="goToPage(0)" aria-label="Start over">
+          ↩ Read Again
+        </button>
+      </div>
+    </section>
+
+  </div><!-- end card-wrapper -->
+
+  <script src="script.js"></script>
+
+  <!-- ========== CHATBASE CHATBOT INTEGRATION ========== -->
+  <!-- Floating Chat Button -->
+  <button
+    id="chat-toggle-btn"
+    onclick="toggleChatbot()"
+    aria-label="Open chat assistant"
+    title="Chat with us"
+  >
+    <span id="chat-icon-open">
+      <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+      </svg>
+    </span>
+    <span id="chat-icon-close" style="display:none;">
+      <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </span>
+    <span class="chat-pulse-ring"></span>
+  </button>
+
+  <!-- Chat Panel -->
+  <div id="chatbot-panel" aria-hidden="true">
+    <div id="chatbot-header">
+      <div id="chatbot-header-info">
+        <div id="chatbot-avatar">💬</div>
+        <div>
+          <div id="chatbot-name">Ink of India Assistant</div>
+          <div id="chatbot-status"><span class="status-dot"></span> Online</div>
+        </div>
+      </div>
+      <button id="chatbot-close-btn" onclick="toggleChatbot()" aria-label="Close chat">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <div id="chatbot-iframe-wrap">
+      <iframe
+        id="chatbot-iframe"
+        src="https://www.chatbase.co/chatbot-iframe/zpItsZaG1FZ3MqwLto6qh"
+        title="Ink of India Chat Assistant"
+        frameborder="0"
+        allow="microphone"
+        loading="lazy"
+      ></iframe>
+    </div>
+  </div>
+
+  <!-- Chatbot Styles -->
+  <style>
+    /* --- Floating Button --- */
+    #chat-toggle-btn {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      z-index: 99999;
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      border: none;
+      cursor: pointer;
+      background: linear-gradient(135deg, #1a6cff 0%, #6c3aff 100%);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 32px rgba(26, 108, 255, 0.45), 0 2px 8px rgba(0,0,0,0.18);
+      transition: transform 0.22s cubic-bezier(.34,1.56,.64,1), box-shadow 0.22s ease;
+      outline: none;
+      position: fixed;
+    }
+    #chat-toggle-btn:hover {
+      transform: scale(1.12);
+      box-shadow: 0 12px 40px rgba(26, 108, 255, 0.55), 0 2px 12px rgba(0,0,0,0.22);
+    }
+    #chat-toggle-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* --- Pulse Ring Animation --- */
+    .chat-pulse-ring {
+      position: absolute;
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      border: 2.5px solid rgba(108, 58, 255, 0.55);
+      animation: chatPulse 2.2s ease-out infinite;
+      pointer-events: none;
+    }
+    @keyframes chatPulse {
+      0%   { transform: scale(1);   opacity: 0.8; }
+      70%  { transform: scale(1.65); opacity: 0; }
+      100% { transform: scale(1.65); opacity: 0; }
+    }
+
+    /* --- Chat Panel --- */
+    #chatbot-panel {
+      position: fixed;
+      bottom: 104px;
+      right: 28px;
+      z-index: 99998;
+      width: 380px;
+      height: 560px;
+      max-height: 80vh;
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      background: #0d1b3e;
+      box-shadow: 0 24px 64px rgba(0,0,20,0.55), 0 0 0 1px rgba(108,58,255,0.18);
+      transform: scale(0.88) translateY(24px);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.32s cubic-bezier(.34,1.4,.64,1), opacity 0.28s ease;
+    }
+    #chatbot-panel.chat-open {
+      transform: scale(1) translateY(0);
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    /* --- Panel Header --- */
+    #chatbot-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      background: linear-gradient(135deg, #1a1f5e 0%, #2a1a6e 100%);
+      border-bottom: 1px solid rgba(108,58,255,0.25);
+      flex-shrink: 0;
+    }
+    #chatbot-header-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    #chatbot-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #1a6cff, #6c3aff);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      box-shadow: 0 2px 12px rgba(108,58,255,0.4);
+      flex-shrink: 0;
+    }
+    #chatbot-name {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      font-size: 14px;
+      color: #e8eeff;
+      letter-spacing: 0.3px;
+    }
+    #chatbot-status {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11.5px;
+      color: #8eb4ff;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 2px;
+    }
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #4ade80;
+      display: inline-block;
+      box-shadow: 0 0 6px rgba(74,222,128,0.7);
+      animation: statusBlink 2s ease-in-out infinite;
+    }
+    @keyframes statusBlink {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0.45; }
+    }
+    #chatbot-close-btn {
+      background: rgba(255,255,255,0.08);
+      border: none;
+      border-radius: 8px;
+      padding: 6px;
+      cursor: pointer;
+      color: #8eb4ff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+    #chatbot-close-btn:hover {
+      background: rgba(255,255,255,0.16);
+      color: #fff;
+    }
+
+    /* --- Iframe Wrapper --- */
+    #chatbot-iframe-wrap {
+      flex: 1;
+      overflow: hidden;
+    }
+    #chatbot-iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+
+    /* --- Responsive --- */
+    @media (max-width: 480px) {
+      #chatbot-panel {
+        width: calc(100vw - 24px);
+        right: 12px;
+        bottom: 96px;
+        height: 70vh;
+      }
+      #chat-toggle-btn {
+        right: 16px;
+        bottom: 20px;
+      }
+    }
+  </style>
+
+  <!-- Chatbot Toggle Script -->
+  <script>
+    (function () {
+      var isOpen = false;
+      window.toggleChatbot = function () {
+        isOpen = !isOpen;
+        var panel = document.getElementById('chatbot-panel');
+        var iconOpen  = document.getElementById('chat-icon-open');
+        var iconClose = document.getElementById('chat-icon-close');
+        if (isOpen) {
+          panel.classList.add('chat-open');
+          panel.setAttribute('aria-hidden', 'false');
+          iconOpen.style.display  = 'none';
+          iconClose.style.display = 'flex';
+        } else {
+          panel.classList.remove('chat-open');
+          panel.setAttribute('aria-hidden', 'true');
+          iconOpen.style.display  = 'flex';
+          iconClose.style.display = 'none';
+        }
+      };
+    })();
+  </script>
+  <!-- ========== END CHATBOT ========== -->
+
+</body>
+</html>
